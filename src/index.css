@@ -1,0 +1,161 @@
+/* ==========================================================================
+   PromptForge — design tokens & base
+   A restrained, warm-neutral system with a single ember accent.
+   ========================================================================== */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas',
+    monospace;
+
+  --r-sm: 5px;
+  --r-md: 7px;
+  --r-lg: 10px;
+
+  --step: 4px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f3f0;
+  --bg-sunken: #eceae5;
+  --surface: #ffffff;
+  --surface-2: #faf9f7;
+  --surface-hover: #f4f3f0;
+  --border: #e3e1db;
+  --border-strong: #d3d0c8;
+  --ink: #1c1b19;
+  --ink-2: #45433e;
+  --muted: #78756d;
+  --faint: #a5a29a;
+
+  --accent: #c2410c;
+  --accent-hover: #a5350a;
+  --accent-soft: #fbeee5;
+  --accent-ink: #ffffff;
+
+  --weak: #b42318;
+  --fair: #b54708;
+  --good: #4c7a12;
+  --strong: #2f7d32;
+
+  --var-bg: #fbe7d6;
+  --var-border: #e9b989;
+  --var-ink: #8a3d0a;
+
+  --shadow-sm: 0 1px 2px rgba(28, 27, 25, 0.06);
+  --shadow-md: 0 4px 16px -4px rgba(28, 27, 25, 0.14), 0 2px 6px -2px rgba(28, 27, 25, 0.08);
+  --shadow-lg: 0 18px 48px -12px rgba(28, 27, 25, 0.26);
+
+  --overlay: rgba(30, 29, 26, 0.38);
+}
+
+:root[data-theme='dark'] {
+  --bg: #141518;
+  --bg-sunken: #0f1013;
+  --surface: #1b1d21;
+  --surface-2: #202329;
+  --surface-hover: #24262c;
+  --border: #2b2e34;
+  --border-strong: #3a3d45;
+  --ink: #ecebe7;
+  --ink-2: #c4c2bb;
+  --muted: #918e86;
+  --faint: #66645e;
+
+  --accent: #e0703d;
+  --accent-hover: #eb8154;
+  --accent-soft: #33231a;
+  --accent-ink: #17130f;
+
+  --weak: #e5675b;
+  --fair: #e0954a;
+  --good: #92c25a;
+  --strong: #6ec173;
+
+  --var-bg: #3a2a1c;
+  --var-border: #6a4a2c;
+  --var-ink: #f0b384;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 20px -6px rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.6);
+
+  --overlay: rgba(0, 0, 0, 0.58);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv05', 'ss01';
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Focus visibility — consistent everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+  background-clip: content-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
